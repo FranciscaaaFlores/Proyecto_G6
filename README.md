@@ -1,5 +1,4 @@
 # Proyecto_G6
-# Proyecto_G6
 
 Implementación en Python de un solver para reconstruir mosaicos fragmentados de tamaño R X C, un ancho de separación y un anclaje inicial.
 
