@@ -24,21 +24,28 @@ Estructura:
 Requisitos para la ejecución
 
 **Dependencias principales:**
+
 `numpy`, `scipy`/`scikit-image` (`skimage`), `matplotlib`, `opencv-python` (`cv2`)
+
 **Uso:** Ejecutar los códigos de manera secuencial. En caso de tener la imagen ordenada como entrada, probar el randomizador. En caso de contar con la imagen desordenada, ingresar la imagen y los parámetros a la función ensamblador1.
 
 Para probar las partes del código, probar en el siguiente orden:
 
 -randomizador
+
 -estimard
+
 -extraerparches
+
 -evaluargradiente
+
 -reconstruir_con_grilla
+
 -interpolacion
 
-**Métricas de evaluación
+**Métricas de evaluación**
 Para cuantificar qué tan bien se reconstruye la grilla respecto a *ground truth* se utiliza la función "metricas(groundtruth, grillasolucion)" que calcula dos indicadores complementarios en el rango [0,1] donde 1 corresponde a una coincidencia perfecta:
 
-**Exactitud de posición: Mide la proporción de celdas (r,c) de la grilla de tamaño R x C, donde la pieza asignada en "grillasolucion" coincide exactamente con su índice real.
+**Exactitud de posición:** Mide la proporción de celdas (r,c) de la grilla de tamaño R x C, donde la pieza asignada en "grillasolucion" coincide exactamente con su índice real.
 
-**Exactitud de adyacencias: Evalúa qué fracción de los pares de piezas vecinas horizontales y verticales presentes en la imagen original se conservan en "grillasolucion" 
+**Exactitud de adyacencias:** Evalúa qué fracción de los pares de piezas vecinas horizontales y verticales presentes en la imagen original se conservan en "grillasolucion" 
