@@ -21,7 +21,7 @@ Estructura:
 
 -**ensamblador ("evaluargradiente"): Ordena las piezas en el espacio RGB, partiendo desde el anclaje mediante selección greedy, priorizando mayor cantidad de vecinos colocados y menor costo de borde dado por la diferencia de color más continuidad de grandiente interno, seguida de intercambios locales de pares. Finalmente se reconstruye con interpolación lineal y bilineal de franjas y extensión de bordes.
 
-**Evalcuación ("metricas")**
+**Evaluación ("metricas")**
 
 Se compara "grillasolución" con "groundtruth" mediante métricas de posición y adyacencias.
 
