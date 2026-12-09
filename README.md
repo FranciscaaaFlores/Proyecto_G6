@@ -21,7 +21,7 @@ Estructura:
 
 -**ensamblador ("evaluargradiente"): Ordena las piezas en el espacio RGB, partiendo desde el anclaje mediante selección greedy, priorizando mayor cantidad de vecinos colocados y menor costo de borde dado por la diferencia de color más continuidad de grandiente interno, seguida de intercambios locales de pares. Finalmente se reconstruye con interpolación lineal y bilineal de franjas y extensión de bordes.
 
-**Evaluación ("metricas")**
+**Evalcuación ("metricas")**
 
 Se compara "grillasolución" con "groundtruth" mediante métricas de posición y adyacencias.
 
@@ -32,7 +32,9 @@ Se compara "grillasolución" con "groundtruth" mediante métricas de posición y
 
 `numpy`, `scipy`/`scikit-image` (`skimage`), `matplotlib`, `opencv-python` (`cv2`)
 
-**Uso:** Ejecutar los códigos de manera secuencial. En caso de tener la imagen ordenada como entrada, probar el randomizador. En caso de contar con la imagen desordenada, ingresar la imagen y los parámetros a la función ensamblador1.
+**Uso:** Ejecutar los códigos de manera secuencial. En caso de tener la imagen ordenada como entrada, probar el randomizador.
+
+En caso de contar con la imagen desordenada, ingresar la imagen y los parámetros a la función ensamblador1.
 
 Para probar las partes del código, probar en el siguiente orden:
 
@@ -47,6 +49,26 @@ Para probar las partes del código, probar en el siguiente orden:
 -reconstruir_con_grilla
 
 -interpolacion
+
+**Entradas y parámetros**
+
+-Imagen: Arreglo de imagen de entrada RGB
+
+-R:Entero correspondiente al número de filas
+
+-C:Entero correspondiente al número de columnas.
+
+-Anclaje: Pieza conocida y su posición fija en la grilla inicial para anclar el ensamblado y evitar desplazamientos globales.
+
+**Otros parámetros opcionales integrado en otras funciones:**
+
+-d: Integrado en "randomizador", corresponde al ancho de separación entre piezas adyacentes.
+
+-semilla: Integrado en "randomizador", es la semilla del generador aleatorio para reproducibilidad.
+
+-n_intercambios: Integrado en "evaluargradiente", corresponde a la cantidad de pasadas de refinamiento para ordenar los parches.
+
+-destimado: Integrado en "interpolacion", corresponde al ancho de separación estimado para definir franjas previo a intepolar.
 
 **Métricas de evaluación**
 Para cuantificar qué tan bien se reconstruye la grilla respecto a *ground truth* se utiliza la función "metricas(groundtruth, grillasolucion)" que calcula dos indicadores complementarios en el rango [0,1] donde 1 corresponde a una coincidencia perfecta:
