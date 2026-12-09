@@ -32,10 +32,7 @@ Se compara "grillasolución" con "groundtruth" mediante métricas de posición y
 
 `numpy`, `scipy`/`scikit-image` (`skimage`), `matplotlib`, `opencv-python` (`cv2`)
 
-**Uso:** Ejecutar los códigos de manera secuencial. En caso de tener la imagen ordenada como entrada, probar el randomizador que se encuentra en la carpeta proyecto, en main.py.
-
-En caso de contar con la imagen desordenada, ingresar la imagen y los parámetros a la función ensamblador1 que se encuentra en la carpeta proyecto, en main.py.
-
+**Uso:**
 Para probar las partes del código, probar en el siguiente orden:
 
 -randomizador (Carpeta proyecto, archivo randomizador)
@@ -50,6 +47,30 @@ Para probar las partes del código, probar en el siguiente orden:
 
 -interpolacion (Carpeta proyecto, archivo interpolacion)
 
+El proyecto incluye tres scripts principales, ubicados en la carpeta Proyecto. Todos utilizan las mismas funciones (randomizador, ensamblador1, interpolacion y metricas), la diferencia es el tipo de entrada.
+
+### 1. "main.py": pruebas con imágenes de scikit-image
+Genera un puzzle a partir de una imagen de skimage.data (por ejemplo, data.astronaut()), lo guarda en la carpeta "casos", lo reconstruye y evalúa el resultado con el ground truth.
+
+- **Parámetros a modificar:** la imagen, R, C, d y semilla.
+- **Salidas:** tiempo de ensamblado, d estimado vs. d real, matriz P estimada, imagen reconstruida y métricas (A_pos y A_adj).
+
+### 2. "main2.py": reconstrucción de un puzzle ya desordenado
+Reconstruye un puzzle externo, sin conocer su ground truth. Es el script para resolver puzzles entregados de forma externa.
+
+- El archivo del puzzle debe estar en la misma carpeta que main2.py, y su nombre se indica en la variable "archivo".
+- **Parámetros a modificar:** R y C (deben coincidir con las dimensiones reales del puzzle) y el anclaje, como tupla ((rs, cs), (rt, ct)) con índices desde 0. Si el anclaje se entrega con índices desde 1, se debe restar 1 a cada coordenada.
+- **Salidas:** tiempo de ensamblado, d estimado, matriz P estimada e imagen reconstruida.
+
+### 3. "main3.py": pruebas con imágenes (no puzzles) externas
+Genera un puzzle a partir de una imagen propia (por ejemplo, un archivo .tif o .png), lo guarda en la carpeta "casos" como PNG, lo reconstruye y evalúa el resultado con el ground truth.
+
+- La imagen debe estar en la misma carpeta que main3.py, y su nombre se indica en la variable "archivo".
+- **Parámetros a modificar:** nombreimagen (nombre con el que se guardarán los archivos), R, C, d y semilla.
+- Si la imagen es muy grande, el randomizador puede rechazar la configuración (los parches deben medir entre 64 y 512 píxeles). En ese caso, se deben aumentar R y C o reducir el tamaño de la imagen.
+- **Salidas:** las mismas que main.py.
+
+De esta manera a nivel general:
 **Entradas y parámetros**
 
 -Imagen: Arreglo de imagen de entrada RGB
