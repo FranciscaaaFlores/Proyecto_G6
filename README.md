@@ -90,6 +90,7 @@ De esta manera a nivel general:
 -n_intercambios: Integrado en "evaluargradiente", corresponde a la cantidad de pasadas de refinamiento para ordenar los parches. De querer modificarse, se debe cambiar el número dentro del range de pasadas.
 
 -destimado: Integrado en "interpolacion", corresponde al ancho de separación estimado para definir franjas previo a intepolar.
+
 **Descripción de salidas**
 El código proporciona 4 salidas principales:
 1. Tiempo de ensamblado: Texto con el tiempo que tardó el programa desde que comenzó a ejecutarse hasta que generó la imagen del puzzle reconstruido.
