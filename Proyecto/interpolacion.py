@@ -74,10 +74,10 @@ def interpolacion(resultado,R,C,destimado):
 
     fuera=np.clip(imagen,0,255).astype(np.uint8)
 
-    plt.figure(figsize=(5, 5))
-    plt.imshow(imagen.astype("uint8"))
-    plt.title("Reconstrucción del puzzle")
-    plt.axis("off")
-    plt.show()
+  plt.figure(figsize=(5, 5))
+  plt.imshow(imagen.astype("uint8"))
+  plt.title("Reconstrucción del puzzle")
+  plt.axis("off")
+  plt.show()
 
-    return np.clip(imagen, 0, 255).astype(np.uint8)
+  return np.clip(imagen, 0, 255).astype(np.uint8)
