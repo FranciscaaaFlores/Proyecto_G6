@@ -1,1 +1,38 @@
 # Proyecto_G6
+# Proyecto_G6
+
+Implementación en Python de un solver para reconstruir mosaicos fragmentados de tamaño R X C, un ancho de separación y un anclaje inicial.
+
+Estructura:
+1 **Generación de problemas y ground truth ("randomizador", "estimard")**
+-Aplica un recorte centrado sobre la imagen de entrada y divide la grilla en R x C celdas.
+-Extrae los parches útiles respetando el ancho de separación $d$ y el d y el desplazamiento q, permuta aleatoriamente las piezas y genera la información del ground truth junto a un anclaje.
+-Estima automáticamente d evaluando las lineas de separación esperadas.
+
+**Identificación de grilla y extracción de parches ("detector_grilla_dimensiones")
+-Calcula los perfiles acumulados de intensidad en filas y columnas para detectar las lineas de separación.
+-Recorta los parches útiles entre líneas detectadas (o mediante subdivisión uniforme cuando d=0).
+
+**Ensamblaje y reconstrucción (evaluargradiente, reconstruir_con_grilla, interpolacion)**
+-**ensamlador ("evaluargradiente"): Ordena las piezas en el espacio RGB, partiendo desde el anclaje mediante selección greedy, priorizando mayor cantidad de vecinos colocados y menor costo de borde dado por diferencia de color más continuidad de grandiente interno), seguida de intercambios locales de pares y reconstrucción con interpolación lineal/bilineal de franjas y extensión de bordes.
+
+Requisitos para la ejecución
+
+**Dependencias principales:**
+`numpy`, `scipy`/`scikit-image` (`skimage`), `matplotlib`, `opencv-python` (`cv2`)
+**Uso:** Ejecutar los códigos de manera secuencial. En caso de tener la imagen ordenada como entrada, probar el randomizador. En caso de contar con la imagen desordenada, ingresar la imagen y los parámetros a la función ensamblador1.
+
+Para probar las partes del código, probar en el siguiente orden:
+-randomizador
+-estimard
+-extraerparches
+-evaluargradiente
+-reconstruir_con_grilla
+-interpolacion
+
+**Métricas de evaluación
+Para cuantificar qué tan bien se reconstruye la grilla respecto a *ground truth* se utiliza la función "metricas(groundtruth, grillasolucion)" que calcula dos indicadores complementarios en el rango [0,1] donde 1 corresponde a una coincidencia perfecta:
+
+**Exactitud de posición: Mide la proporción de celdas (r,c) de la grilla de tamaño R x C, donde la pieza asignada en "grillasolucion" coincide exactamente con su índice real.
+
+**Exactitud de adyacencias: Evalúa qué fracción de los pares de piezas vecinas horizontales y verticales presentes en la imagen original se conservan en "grillasolucion" 
