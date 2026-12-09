@@ -32,9 +32,9 @@ Se compara "grillasolución" con "groundtruth" mediante métricas de posición y
 
 `numpy`, `scipy`/`scikit-image` (`skimage`), `matplotlib`, `opencv-python` (`cv2`)
 
-**Uso:** Ejecutar los códigos de manera secuencial. En caso de tener la imagen ordenada como entrada, probar el randomizador.
+**Uso:** Ejecutar los códigos de manera secuencial. En caso de tener la imagen ordenada como entrada, probar el randomizador que se encuentra en MAIN.py.
 
-En caso de contar con la imagen desordenada, ingresar la imagen y los parámetros a la función ensamblador1.
+En caso de contar con la imagen desordenada, ingresar la imagen y los parámetros a la función ensamblador1 que se encuentra en MAIN.py.
 
 Para probar las partes del código, probar en el siguiente orden:
 
