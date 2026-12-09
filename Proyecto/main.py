@@ -1,6 +1,6 @@
 from skimage import data
 import matplotlib.pyplot as plt
-
+import time
 #Importamos las funciones de cada archivo py
 from randomizador import randomizador, guardarcaso
 from ensamblador import ensamblador1
@@ -25,8 +25,11 @@ puzzle, groundtruth, anclaje = randomizador(imagen, R, C, d, semilla)
 nombre = f"{nombreimagen}_{R}x{C}_d{d}_s{semilla}" 
 guardarcaso(puzzle, groundtruth, anclaje, nombre) #Esta función se creó para pruebas internas, guarda el puzzle y el groundtruth como archivo
 
+ti = time.time() 
 resultado, P, destimado = ensamblador1(puzzle, R, C, anclaje) 
+print(f"Tiempo de ensamblado: {time.time() - ti:.2f} segundos")
 print("d estimado:", destimado, " d real:", d)
+print("Matriz P estimada:\n", P)
 
 interpolada = interpolacion(resultado, R, C, destimado)
 metricas(groundtruth, P)
