@@ -38,17 +38,17 @@ En caso de contar con la imagen desordenada, ingresar la imagen y los parámetro
 
 Para probar las partes del código, probar en el siguiente orden:
 
--randomizador
+-randomizador (Carpeta proyecto, archivo randomizador)
 
--estimard
+-estimard (Carpeta proyecto, archivo ensamblador)
 
--extraerparches
+-extraerparches (Carpeta proyecto, archivo ensamblador)
 
--evaluargradiente
+-evaluargradiente (Carpeta proyecto, archivo ensamblador)
 
--reconstruir_con_grilla
+-reconstruir_con_grilla (Carpeta proyecto, archivo ensamblador)
 
--interpolacion
+-interpolacion (Carpeta proyecto, archivo interpolacion)
 
 **Entradas y parámetros**
 
