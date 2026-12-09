@@ -7,19 +7,24 @@ Estructura:
 
 -Aplica un recorte centrado sobre la imagen de entrada y divide la grilla en R x C celdas.
 
--Extrae los parches útiles respetando el ancho de separación $d$ y el d y el desplazamiento q, permuta aleatoriamente las piezas y genera la información del ground truth junto a un anclaje.
+-Extrae los parches útiles respetando el ancho de separación d y el desplazamiento q, permuta aleatoriamente las piezas y genera la información del ground truth junto a un anclaje conocido.
 
 -Estima automáticamente d evaluando las lineas de separación esperadas.
 
-**Identificación de grilla y extracción de parches ("detector_grilla_dimensiones")**
+**Identificación de grilla y extracción de parches ("detector_grilla_dimensiones", extraerparches)**
 
--Calcula los perfiles acumulados de intensidad en filas y columnas para detectar las lineas de separación.
+-Calcula los perfiles acumulados de intensidad en filas y columnas para detectar las lineas de separación (aplicando un umbral relativo del 25% sobre el rango entre mínimo y promedio.
 
 -Recorta los parches útiles entre líneas detectadas (o mediante subdivisión uniforme cuando d=0).
 
-**Ensamblaje y reconstrucción (evaluargradiente, reconstruir_con_grilla, interpolacion)**
+**Ensamblaje y reconstrucción (evaluargradiente, ensamblador, reconstruir_con_grilla, interpolacion)**
 
--**ensamlador ("evaluargradiente"): Ordena las piezas en el espacio RGB, partiendo desde el anclaje mediante selección greedy, priorizando mayor cantidad de vecinos colocados y menor costo de borde dado por diferencia de color más continuidad de grandiente interno), seguida de intercambios locales de pares y reconstrucción con interpolación lineal/bilineal de franjas y extensión de bordes.
+-**ensamblador ("evaluargradiente"): Ordena las piezas en el espacio RGB, partiendo desde el anclaje mediante selección greedy, priorizando mayor cantidad de vecinos colocados y menor costo de borde dado por la diferencia de color más continuidad de grandiente interno, seguida de intercambios locales de pares. Finalmente se reconstruye con interpolación lineal y bilineal de franjas y extensión de bordes.
+
+**Evalcuación ("metricas")**
+
+Se compara "grillasolución" con "groundtruth" mediante métricas de posición y adyacencias.
+
 
 **Requisitos para la ejecución**
 
