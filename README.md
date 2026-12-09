@@ -21,7 +21,7 @@ Estructura:
 
 -**ensamlador ("evaluargradiente"): Ordena las piezas en el espacio RGB, partiendo desde el anclaje mediante selección greedy, priorizando mayor cantidad de vecinos colocados y menor costo de borde dado por diferencia de color más continuidad de grandiente interno), seguida de intercambios locales de pares y reconstrucción con interpolación lineal/bilineal de franjas y extensión de bordes.
 
-Requisitos para la ejecución
+#Requisitos para la ejecución
 
 **Dependencias principales:**
 
