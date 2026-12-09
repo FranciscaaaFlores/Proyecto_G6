@@ -8,7 +8,7 @@ Estructura:
 -Extrae los parches útiles respetando el ancho de separación $d$ y el d y el desplazamiento q, permuta aleatoriamente las piezas y genera la información del ground truth junto a un anclaje.
 -Estima automáticamente d evaluando las lineas de separación esperadas.
 
-**Identificación de grilla y extracción de parches ("detector_grilla_dimensiones")
+**Identificación de grilla y extracción de parches ("detector_grilla_dimensiones")**
 -Calcula los perfiles acumulados de intensidad en filas y columnas para detectar las lineas de separación.
 -Recorta los parches útiles entre líneas detectadas (o mediante subdivisión uniforme cuando d=0).
 
