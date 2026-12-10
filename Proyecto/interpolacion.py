@@ -6,9 +6,7 @@ import matplotlib.pyplot as plt
 def interpolacion(resultado,R,C,destimado):
   imagen=resultado.astype(float).copy()
 
-  if destimado==0:
-    return resultado
-  else:
+  if destimado!=0:
     H,W=imagen.shape[:2]
 
     #Se calcula el tamaño de cada celda y el tamaño útil del parche
@@ -75,7 +73,7 @@ def interpolacion(resultado,R,C,destimado):
     fuera=np.clip(imagen,0,255).astype(np.uint8)
 
   plt.figure(figsize=(5, 5))
-  plt.imshow(imagen.astype("uint8"))
+  plt.imshow(np.clip(imagen, 0, 255).astype("uint8"))
   plt.title("Reconstrucción del puzzle")
   plt.axis("off")
   plt.show()
